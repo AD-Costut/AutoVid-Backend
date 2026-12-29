@@ -109,7 +109,7 @@ async function searchPexels(keyword) {
     const res = await axios.get("https://api.pexels.com/videos/search", {
       headers: {
         Authorization:
-          "REMOVEDxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          process.env.PEXELS_API_KEY,
       },
       params: { query: keyword, per_page: 1 },
     });
@@ -141,7 +141,7 @@ async function searchPexels(keyword) {
 //   try {
 //     const res = await axios.get("https://api.giphy.com/v1/gifs/search", {
 //       params: {
-//         api_key: "REMOVEDxxxxxxxxxxxxxxxxxxxxxxxxx",
+//         api_key: process.env.GIPHY_API_KEY,
 //         q: keyword,
 //         limit: 1,
 //       },
